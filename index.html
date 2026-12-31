@@ -47,6 +47,7 @@ button:hover{transform:translateY(-3px);filter:brightness(1.08);box-shadow:0 12p
 <body>
 <canvas id="snow" aria-hidden="true"></canvas>
 <canvas id="fireworks" aria-hidden="true"></canvas>
+<audio id="bgMusic" src="music.mp3" preload="auto" loop></audio>
 <main class="scene">
   <p class="kicker">Особое послание • 31 декабря</p>
   <h1>С Новым<br><span>2027 годом!</span></h1>
@@ -54,7 +55,7 @@ button:hover{transform:translateY(-3px);filter:brightness(1.08);box-shadow:0 12p
   <p class="subtitle">В эту волшебную ночь для тебя приготовлено кое-что особенное.</p>
   <div class="forest" aria-label="Заснеженная новогодняя ёлка с золотыми огнями в зимнем лесу">
     <div class="glow"></div>
-    <div class="tree"><img src="tree.png?v=2" alt="Высокая заснеженная ёлка, украшенная золотыми огнями, в ночном зимнем лесу"></div>
+    <div class="tree"><img src="tree.png?v=3" alt="Высокая заснеженная ёлка, украшенная золотыми огнями, в ночном зимнем лесу"></div>
   </div>
   <button id="open">Открыть послание</button>
   <p class="small" id="hint">Загадай желание — и нажми на кнопку</p>
@@ -129,48 +130,17 @@ function animateFireworks(time){
 }
 addEventListener('resize',fitFireworks);fitFireworks();
 
-// Браузерная инструментальная мини-аранжировка в духе марша из «Щелкунчика».
-// Звук синтезируется локально: внешний аудиофайл и отдельная кнопка не нужны.
-let audioCtx=null,musicTimer=null,musicOn=false,noteIndex=0;
-// Маршевая тема в ре-мажоре: короткие фанфарные фразы с праздничным ритмом.
-const tune=[
- [587.33,1],[440.00,.5],[587.33,.5],[659.25,1],[739.99,1],
- [659.25,.5],[587.33,.5],[523.25,1],[493.88,1],[440.00,1],
- [587.33,.5],[659.25,.5],[739.99,1],[880.00,1],[739.99,.5],[659.25,.5],
- [587.33,1],[523.25,1],[493.88,.5],[440.00,.5],[392.00,1],[440.00,1]
-];
-const beatMs=390;
-function tone(freq,duration,when,kind='triangle',volume=.045){
- const osc=audioCtx.createOscillator(),gain=audioCtx.createGain(),filter=audioCtx.createBiquadFilter();
- osc.type=kind;osc.frequency.setValueAtTime(freq,when);
- filter.type='lowpass';filter.frequency.value=kind==='sawtooth'?1700:2600;
- gain.gain.setValueAtTime(.0001,when);gain.gain.exponentialRampToValueAtTime(volume,when+.025);
- gain.gain.setTargetAtTime(.0001,when+Math.max(.06,duration*.72),Math.max(.04,duration*.12));
- osc.connect(filter);filter.connect(gain);gain.connect(audioCtx.destination);osc.start(when);osc.stop(when+duration+.12);
-}
-function playNote(){
- if(!audioCtx||!musicOn)return;
- const [freq,beats]=tune[noteIndex%tune.length];noteIndex++;
- const now=audioCtx.currentTime,duration=beatMs/1000*beats;
- // Яркий «колокольчиковый» верхний голос и мягкая струнная подкладка.
- tone(freq,duration*.88,now,'triangle',.042);
- tone(freq*2,duration*.55,now+.012,'sine',.012);
- // Чередующийся бас и лёгкий маршевый акцент.
- const bass=[146.83,110,146.83,98][Math.floor((noteIndex-1)/4)%4];
- if(beats>=1){tone(bass,Math.min(.42,duration*.8),now,'sine',.022);tone(bass*2,.12,now,'triangle',.009);}
-}
+// Музыкальное сопровождение: загруженная пользователем увертюра.
+const bgMusic=document.getElementById('bgMusic');
+bgMusic.volume=0.72;
+let musicStarted=false;
 async function startMusic(){
- if(musicOn)return;
- try{
-  audioCtx=audioCtx||new (window.AudioContext||window.webkitAudioContext)();
-  await audioCtx.resume();musicOn=true;playNote();
-  musicTimer=setInterval(playNote,beatMs*.75);
- }catch(e){/* Браузер разрешит звук после первого действия пользователя. */}
+ if(musicStarted)return;
+ try{await bgMusic.play();musicStarted=true;}catch(e){/* Браузер разрешит звук после действия пользователя. */}
 }
-// Автозапуск пробуется при загрузке; если браузер запрещает autoplay,
-// музыка стартует при первом нажатии на открытку — без дополнительной кнопки.
+// Пробуем автозапуск; при блокировке браузером запускаем на первом нажатии.
 startMusic();
-const unlockMusic=()=>{if(!musicOn)startMusic();};
+const unlockMusic=()=>startMusic();
 document.addEventListener('pointerdown',unlockMusic,{once:true});
 document.addEventListener('keydown',unlockMusic,{once:true});
 
