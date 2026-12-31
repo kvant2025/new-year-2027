@@ -25,17 +25,12 @@ body{min-height:100svh;display:flex;align-items:center;justify-content:center;pa
 .prediction-hit{left:12.74%;top:74.25%;width:30.13%;height:4.76%}
 .share-hit{left:43.97%;top:74.25%;width:22.76%;height:4.76%}
 
-/* Closing greeting: below the buttons, on one line with its heart. */
-.greeting-mask{position:absolute;left:5%;top:79.7%;width:66%;height:6.4%;z-index:7;pointer-events:none;background:linear-gradient(90deg,rgba(4,25,51,0),#041d3b 7%,#041d3b 93%,rgba(4,25,51,0))}
-.greeting-line{position:absolute;left:6%;top:81.9%;width:64%;z-index:9;display:flex;align-items:center;justify-content:center;gap:.45em;white-space:nowrap;color:#f2d783;font-style:italic;font-size:clamp(10px,1.8vw,20px);line-height:1.15;text-shadow:0 1px 3px #00152d;pointer-events:none}
-.greeting-heart{font-style:normal;font-size:1.05em;line-height:1}
-
 /* Rebuild the closing greeting as one aligned line below the buttons. */
 
 @media (max-width:520px){}
 #status{position:fixed;left:50%;bottom:calc(12px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:12;max-width:90vw;padding:9px 14px;border:1px solid #d6b66a;border-radius:20px;background:rgba(3,19,39,.94);color:#fff2c7;font:14px/1.35 system-ui,sans-serif;text-align:center;opacity:0;pointer-events:none;transition:opacity .2s}
 #status.show{opacity:1}
-@media (max-width:520px){.wrap{width:100vw}.prediction-panel{font-size:clamp(15px,4vw,19px);line-height:1.14;padding:.8% 1.1%;height:6.4%}.greeting-line{font-size:clamp(9px,2.7vw,15px);left:5.5%;width:65%;top:82.1%}.greeting-mask{left:4.5%;width:67%;top:79.8%;height:6.5%}}
+@media (max-width:520px){.wrap{width:100vw}.prediction-panel{font-size:clamp(15px,4vw,19px);line-height:1.14;padding:.8% 1.1%;height:6.4%}}
 @media (max-height:700px) and (orientation:landscape){.wrap{width:min(100vw,calc(100svh * .983))}}
 @media (prefers-reduced-motion:reduce){.arm{animation:wave 2.35s ease-in-out infinite!important}#snow{display:block}}
 </style>
@@ -48,8 +43,6 @@ body{min-height:100svh;display:flex;align-items:center;justify-content:center;pa
 <div class="prediction-panel" id="prediction" aria-live="polite">В 2027 году удача будет на твоей стороне. Но на всякий случай помогай ей своими смелыми решениями!</div>
 <button class="hit prediction-hit" id="nextPrediction" aria-label="Ещё одно предсказание"></button>
 <button class="hit share-hit" id="share" aria-label="Поделиться открыткой"></button>
-<div class="greeting-mask" aria-hidden="true"></div>
-<div class="greeting-line"><span>С теплом и наилучшими пожеланиями!</span><span class="greeting-heart" aria-hidden="true">💗</span></div>
 </div>
 </main>
 <canvas id="snow" aria-hidden="true"></canvas>
