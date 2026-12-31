@@ -20,10 +20,10 @@ h1{font-size:clamp(48px,8vw,78px);font-weight:500;line-height:.91;letter-spacing
 h1 span{font-family:'Marck Script','Segoe Script',cursive;font-size:.72em;color:var(--gold-bright);font-weight:400;display:inline-block;margin-top:8px}
 .ornament{display:flex;align-items:center;gap:12px;color:var(--gold);font-size:17px;margin:17px 0 0;opacity:.9}.ornament:before,.ornament:after{content:"";width:54px;height:1px;background:linear-gradient(90deg,transparent,#d8b66e)}.ornament:after{transform:rotate(180deg)}
 .subtitle{font-size:clamp(19px,2.6vw,23px);font-weight:400;color:var(--muted);line-height:1.35;max-width:530px;margin:12px auto 0}
-.forest{position:relative;width:min(100%,540px);height:auto;margin:18px auto 12px;display:grid;place-items:center}
+.forest{position:relative;width:min(100%,520px);height:auto;margin:18px auto 12px;display:grid;place-items:center}
 .glow{position:absolute;width:72%;height:70%;border-radius:50%;background:#e8bc5c25;filter:blur(42px);animation:pulse 4s ease-in-out infinite}
 .tree{position:relative;width:min(100%,520px);height:auto;filter:drop-shadow(0 10px 28px #0009) drop-shadow(0 0 22px #e6bd6544)}
-.tree img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;border-radius:18px;border:1px solid #e8c78370;box-shadow:0 0 0 5px #e8c7830b,0 16px 38px #0006;mask-image:linear-gradient(to bottom,black 96%,transparent 100%)}
+.tree img{display:block;width:100%;height:auto;aspect-ratio:auto;object-fit:contain;border-radius:18px;border:1px solid #e8c78370;box-shadow:0 0 0 5px #e8c7830b,0 16px 38px #0006}
 button{border:1px solid #f4d99b;background:linear-gradient(135deg,#fff0c8 0%,#e9c477 48%,#bd8b43 100%);color:#2b2115;border-radius:999px;padding:16px 34px;font:600 16px 'Cormorant Garamond',Georgia,serif;letter-spacing:.055em;cursor:pointer;box-shadow:0 8px 30px #d4a84b42,inset 0 1px #fff9;transition:transform .25s,filter .25s,box-shadow .25s}
 button:hover{transform:translateY(-3px);filter:brightness(1.08);box-shadow:0 12px 35px #d4a84b5c}button:focus-visible{outline:3px solid white;outline-offset:4px}
 .small{font:italic 16px 'Cormorant Garamond',Georgia,serif;color:#c5b99f;margin-top:13px}
@@ -55,7 +55,7 @@ button:hover{transform:translateY(-3px);filter:brightness(1.08);box-shadow:0 12p
   <p class="subtitle">В эту волшебную ночь для тебя приготовлено кое-что особенное.</p>
   <div class="forest" aria-label="Заснеженная новогодняя ёлка с золотыми огнями в зимнем лесу">
     <div class="glow"></div>
-    <div class="tree"><img src="tree.png?v=3" alt="Высокая заснеженная ёлка, украшенная золотыми огнями, в ночном зимнем лесу"></div>
+    <div class="tree"><img src="tree.png?v=4" alt="Высокая заснеженная ёлка, украшенная золотыми огнями, в ночном зимнем лесу"></div>
   </div>
   <button id="open">Открыть послание</button>
   <p class="small" id="hint">Загадай желание — и нажми на кнопку</p>
