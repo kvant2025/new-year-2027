@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#071426">
+<meta property="og:title" content="С Новым 2027 годом!">
+<meta property="og:description" content="Новогоднее поздравление от Климова Евгения">
+<title>С Новым 2027 годом! — Климов Евгений</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;width:100%;min-height:100%;background:#071426;color:#f8edcf;font-family:Georgia,serif}
+body{min-height:100svh;display:flex;align-items:center;justify-content:center;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom);overflow-x:hidden}
+.wrap{width:min(100vw,960px);margin:auto;line-height:0}
+.card{position:relative;width:100%;line-height:0;overflow:hidden;isolation:isolate}
+.base{display:block;width:100%;height:auto;user-select:none;-webkit-user-drag:none}
+.arm{position:absolute;left:64.52%;top:56.13%;width:5.47%;height:auto;transform-origin:88% 76%;animation:wave 2.8s ease-in-out infinite;will-change:transform;pointer-events:none;z-index:3}
+@keyframes wave{0%,100%{transform:rotate(-10deg)}50%{transform:rotate(12deg)}}
+#snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:8}
+.prediction-panel{position:absolute;left:25.5%;top:66.4%;width:40.5%;height:8.1%;display:flex;align-items:center;justify-content:center;padding:1.2% 1.4%;background:rgba(4,25,51,.995);color:#f2d783;text-align:center;font-style:italic;font-size:clamp(10px,1.35vw,17px);line-height:1.32;z-index:4;pointer-events:none;overflow:hidden}
+.hit{position:absolute;z-index:6;display:block;border:0;background:transparent;padding:0;cursor:pointer;border-radius:28px;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.hit:focus-visible{outline:2px solid #fff3b0;outline-offset:3px}
+.prediction-hit{left:26.3%;top:75.2%;width:19.2%;height:4.7%}
+.share-hit{left:46.2%;top:75.2%;width:14.5%;height:4.7%}
+#status{position:fixed;left:50%;bottom:calc(12px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:12;max-width:90vw;padding:9px 14px;border:1px solid #d6b66a;border-radius:20px;background:rgba(3,19,39,.94);color:#fff2c7;font:14px/1.35 system-ui,sans-serif;text-align:center;opacity:0;pointer-events:none;transition:opacity .2s}
+#status.show{opacity:1}
+@media (max-width:520px){.wrap{width:100vw}.prediction-panel{font-size:clamp(9px,2.1vw,12px);line-height:1.22;padding:1% 1.1%}}
+@media (max-height:700px) and (orientation:landscape){.wrap{width:min(100vw,calc(100svh * .983))}}
+@media (prefers-reduced-motion:reduce){.arm{animation:none}#snow{display:none}}
+</style>
+</head>
+<body>
+<main class="wrap" aria-label="Новогодняя открытка">
+<div class="card" id="card">
+<img class="base" src="card-wave-base.png" alt="Новогодняя открытка с ёлкой и Евгением в синем сказочном костюме">
+<img class="arm" src="arm-wave.png" alt="">
+<div class="prediction-panel" id="prediction" aria-live="polite">В 2027 году удача будет на твоей стороне. Но на всякий случай помогай ей своими смелыми решениями!</div>
+<button class="hit prediction-hit" id="nextPrediction" aria-label="Ещё одно предсказание" title="Ещё одно предсказание"></button>
+<button class="hit share-hit" id="share" aria-label="Поделиться открыткой" title="Поделиться"></button>
+</div>
+</main>
+<canvas id="snow" aria-hidden="true"></canvas>
+<audio id="music" src="music.mp3" autoplay loop preload="auto"></audio>
+<div id="status" role="status" aria-live="polite"></div>
+<script>
+const predictions=[
+'В 2027 году удача будет на твоей стороне. Но на всякий случай помогай ей своими смелыми решениями!',
+'В новом году рядом окажутся люди, с которыми даже сложные задачи станут проще.',
+'Одна смелая идея в 2027 году может открыть дверь к большим переменам.',
+'Тебя ждёт хорошая новость именно тогда, когда ты меньше всего её ожидаешь.',
+'Пусть в новом году удача чаще встречает тебя на поворотах, а силы всегда находятся для важного.',
+'В 2027 году появится повод гордиться собой. Не забудь отметить этот момент!',
+'Новый год принесёт тёплые встречи, добрые вести и решение вопроса, который давно ждал своего часа.'
+];
+let last=0;
+document.getElementById('nextPrediction').addEventListener('click',()=>{
+ let n;do{n=Math.floor(Math.random()*predictions.length)}while(n===last);last=n;
+ document.getElementById('prediction').textContent=predictions[n];
+});
+const status=document.getElementById('status');let statusTimer;
+function notify(message){status.textContent=message;status.classList.add('show');clearTimeout(statusTimer);statusTimer=setTimeout(()=>status.classList.remove('show'),2600)}
+document.getElementById('share').addEventListener('click',async()=>{
+ const url='https://kvant2025.github.io/new-year-2027/';
+ try{if(navigator.share){await navigator.share({title:'С Новым 2027 годом!',text:'Новогоднее поздравление от Климова Евгения',url});}
+ else if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(url);notify('Ссылка скопирована. Отправь её в Telegram, WhatsApp или MAX.');}
+ else{const t=document.createElement('textarea');t.value=url;document.body.appendChild(t);t.select();document.execCommand('copy');t.remove();notify('Ссылка скопирована.');}}
+ catch(e){if(e.name!=='AbortError')notify('Не удалось открыть меню отправки. Скопируй ссылку вручную.');}
+});
+// Mobile browsers block autoplay until a user gesture. Retry on the first tap anywhere.
+const music=document.getElementById('music');music.volume=.7;
+function startMusic(){if(music.paused)music.play().catch(()=>{});}
+window.addEventListener('load',startMusic);
+['pointerdown','touchend','click','keydown'].forEach(type=>document.addEventListener(type,startMusic,{once:true,passive:true}));
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)startMusic()});
+// Independent snow layer.
+const canvas=document.getElementById('snow'),ctx=canvas.getContext('2d');let flakes=[],w=0,h=0,dpr=1;
+function resize(){dpr=Math.min(devicePixelRatio||1,2);w=innerWidth;h=innerHeight;canvas.width=w*dpr;canvas.height=h*dpr;canvas.style.width=w+'px';canvas.style.height=h+'px';ctx.setTransform(dpr,0,0,dpr,0,0);flakes=Array.from({length:Math.max(45,Math.round(w/8))},()=>({x:Math.random()*w,y:Math.random()*h,r:Math.random()*1.7+.45,v:Math.random()*.75+.35,dx:(Math.random()-.5)*.25,a:Math.random()*.55+.25}));}
+function frame(){ctx.clearRect(0,0,w,h);for(const f of flakes){ctx.beginPath();ctx.fillStyle=`rgba(235,245,255,${f.a})`;ctx.arc(f.x,f.y,f.r,0,Math.PI*2);ctx.fill();f.y+=f.v;f.x+=f.dx;if(f.y>h+5){f.y=-5;f.x=Math.random()*w;}if(f.x>w+5)f.x=-5;if(f.x< -5)f.x=w+5;}requestAnimationFrame(frame)}
+addEventListener('resize',resize);resize();frame();
+</script>
+</body>
+</html>
