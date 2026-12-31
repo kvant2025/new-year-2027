@@ -24,9 +24,6 @@ body{min-height:100svh;display:flex;align-items:center;justify-content:center;pa
 .hit:focus-visible{outline:2px solid #fff3b0;outline-offset:3px}
 .prediction-hit{left:12.74%;top:74.25%;width:30.13%;height:4.76%}
 .share-hit{left:43.97%;top:74.25%;width:22.76%;height:4.76%}
-/* Hide the greeting and heart that are baked into the background artwork. */
-.wish-cleanup{position:absolute!important;left:7%!important;top:78.8%!important;width:64%!important;height:7.1%!important;z-index:30!important;display:block!important;pointer-events:none!important;background:linear-gradient(180deg,#061d3b 0%,#061d3b 28%,#062143 70%,#062449 100%)!important}
-
 /* Rebuild the closing greeting as one aligned line below the buttons. */
 
 @media (max-width:520px){}
@@ -45,7 +42,6 @@ body{min-height:100svh;display:flex;align-items:center;justify-content:center;pa
 <div class="prediction-panel" id="prediction" aria-live="polite">В 2027 году удача будет на твоей стороне. Но на всякий случай помогай ей своими смелыми решениями!</div>
 <button class="hit prediction-hit" id="nextPrediction" aria-label="Ещё одно предсказание"></button>
 <button class="hit share-hit" id="share" aria-label="Поделиться открыткой"></button>
-<div class="wish-cleanup" aria-hidden="true"></div>
 </div>
 </main>
 <canvas id="snow" aria-hidden="true"></canvas>
