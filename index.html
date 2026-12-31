@@ -2,152 +2,68 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#071426">
-<title>Новогоднее послание 2027</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#061a35">
+<meta property="og:title" content="С Новым 2027 годом!">
+<meta property="og:description" content="Тёплое новогоднее поздравление от Климова Евгения">
+<title>С Новым 2027 годом! — Климов Евгений</title>
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Marck+Script&display=swap');
-:root{--gold:#e8c783;--gold-bright:#ffe6ad;--cream:#fff8ec;--muted:#d6cbb9;--ink:#071522}
-*{box-sizing:border-box}
-html,body{margin:0;min-height:100%;font-family:'Cormorant Garamond',Georgia,serif;color:var(--cream)}
-body{min-height:100vh;overflow-x:hidden;background:radial-gradient(ellipse at 50% 34%,#29485a 0,#102a3b 38%,#071522 78%,#030a12 100%);display:grid;place-items:center;padding:24px}
-#snow,#fireworks{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}#snow{z-index:3}#fireworks{z-index:4}
-.scene{position:relative;width:min(100%,790px);min-height:min(900px,calc(100vh - 48px));display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:48px 34px 38px;isolation:isolate}
-.scene:before{content:"";position:absolute;inset:0;border:1px solid #e8c78388;border-radius:30px;background:linear-gradient(155deg,#102b40d9,#081827e8 65%,#0b1c2aeb);box-shadow:0 28px 100px #0009,inset 0 0 90px #e4bb6810;z-index:-2}
-.scene:after{content:"";position:absolute;inset:10px;border:1px solid #d6b66b35;border-radius:23px;pointer-events:none;z-index:-1}
-.kicker{font:500 12px/1.5 'Cormorant Garamond',Georgia,serif;letter-spacing:.28em;text-transform:uppercase;color:var(--gold);margin:0 0 12px}
-h1{font-size:clamp(48px,8vw,78px);font-weight:500;line-height:.91;letter-spacing:.015em;margin:0;color:#fff4db;text-shadow:0 3px 22px #f4d28a3d}
-h1 span{font-family:'Marck Script','Segoe Script',cursive;font-size:.72em;color:var(--gold-bright);font-weight:400;display:inline-block;margin-top:8px}
-.ornament{display:flex;align-items:center;gap:12px;color:var(--gold);font-size:17px;margin:17px 0 0;opacity:.9}.ornament:before,.ornament:after{content:"";width:54px;height:1px;background:linear-gradient(90deg,transparent,#d8b66e)}.ornament:after{transform:rotate(180deg)}
-.subtitle{font-size:clamp(19px,2.6vw,23px);font-weight:400;color:var(--muted);line-height:1.35;max-width:530px;margin:12px auto 0}
-.forest{position:relative;width:min(100%,520px);height:auto;margin:18px auto 12px;display:grid;place-items:center}
-.glow{position:absolute;width:72%;height:70%;border-radius:50%;background:#e8bc5c25;filter:blur(42px);animation:pulse 4s ease-in-out infinite}
-.tree{position:relative;width:min(100%,520px);height:auto;filter:drop-shadow(0 10px 28px #0009) drop-shadow(0 0 22px #e6bd6544)}
-.tree img{display:block;width:100%;height:auto;aspect-ratio:auto;object-fit:contain;border-radius:18px;border:1px solid #e8c78370;box-shadow:0 0 0 5px #e8c7830b,0 16px 38px #0006}
-button{border:1px solid #f4d99b;background:linear-gradient(135deg,#fff0c8 0%,#e9c477 48%,#bd8b43 100%);color:#2b2115;border-radius:999px;padding:16px 34px;font:600 16px 'Cormorant Garamond',Georgia,serif;letter-spacing:.055em;cursor:pointer;box-shadow:0 8px 30px #d4a84b42,inset 0 1px #fff9;transition:transform .25s,filter .25s,box-shadow .25s}
-button:hover{transform:translateY(-3px);filter:brightness(1.08);box-shadow:0 12px 35px #d4a84b5c}button:focus-visible{outline:3px solid white;outline-offset:4px}
-.small{font:italic 16px 'Cormorant Garamond',Georgia,serif;color:#c5b99f;margin-top:13px}
-.panel{display:none;max-width:590px;margin:25px auto 0;padding:30px 34px;border:1px solid #d6b66b88;border-radius:22px;background:linear-gradient(145deg,#10283aeF,#071522f5);box-shadow:0 16px 55px #0007,inset 0 0 35px #d6b66b0b;animation:rise .8s ease both}
-.panel.show{display:block}
-.panel h2{font-family:'Marck Script','Segoe Script',cursive;font-size:clamp(34px,6vw,48px);font-weight:400;color:var(--gold-bright);margin:0 0 18px;line-height:1.1}
-.panel p{font-size:clamp(19px,2.5vw,22px);line-height:1.42;color:#f8efdf;margin:12px 0}
-.fortune{margin-top:22px!important;padding-top:19px;border-top:1px solid #d6b66b44;color:var(--gold-bright)!important;font-style:italic}
-.actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:22px}
-.actions button{font-size:15px;padding:12px 22px}
-.secondary{background:transparent;color:var(--gold-bright);box-shadow:none;border-color:#d6b66b88}
-.signature{font:italic 17px 'Cormorant Garamond',Georgia,serif;letter-spacing:.04em;color:#e8c879;margin-top:24px}
-.signature strong{font:500 25px 'Marck Script','Segoe Script',cursive!important;letter-spacing:.02em!important;color:#fff0c9}
-.hidden{display:none!important}
-@keyframes pulse{50%{transform:scale(1.12);opacity:.7}}
-@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
-@media(max-width:520px){body{padding:9px}.scene{min-height:calc(100vh - 18px);padding:34px 17px 27px}.scene:before{border-radius:20px}.scene:after{inset:7px;border-radius:15px}.forest{width:calc(100% + 8px);margin-top:14px}.tree img{border-radius:13px}.panel{padding:23px 18px}.panel p{font-size:19px}.kicker{letter-spacing:.2em}}
-@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:#04152d;color:#fff;font-family:Georgia,'Times New Roman',serif}
+body{display:flex;justify-content:center;align-items:flex-start;padding:0;overflow-x:hidden}
+.stage{position:relative;width:min(100vw,760px);line-height:0;isolation:isolate}
+.card{display:block;width:100%;height:auto;user-select:none;-webkit-user-drag:none}
+#snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:5}
+.hit{position:absolute;z-index:8;display:block;border:0;background:transparent;padding:0;cursor:pointer;border-radius:30px;touch-action:manipulation}
+.hit:focus-visible{outline:2px solid #ffe18a;outline-offset:3px}
+/* Transparent hit areas align with the two printed buttons in card.png. */
+#another{left:25.5%;top:75.8%;width:18.3%;height:4.2%}
+#share{left:45.0%;top:75.8%;width:14.1%;height:4.2%}
+#status{position:fixed;z-index:10;left:50%;bottom:12px;transform:translateX(-50%);max-width:90vw;padding:9px 14px;border:1px solid #d6b66a;border-radius:20px;background:rgba(3,19,39,.88);color:#fff2c7;font:14px/1.35 system-ui,sans-serif;text-align:center;opacity:0;pointer-events:none;transition:opacity .2s}
+#status.show{opacity:1}
+@media (prefers-reduced-motion:reduce){#snow{display:none}}
 </style>
 </head>
 <body>
-<canvas id="snow" aria-hidden="true"></canvas>
-<canvas id="fireworks" aria-hidden="true"></canvas>
-<audio id="bgMusic" src="music.mp3" preload="auto" loop></audio>
-<main class="scene">
-  <p class="kicker">Особое послание • 31 декабря</p>
-  <h1>С Новым<br><span>2027 годом!</span></h1>
-  <div class="ornament" aria-hidden="true">✧ ❄ ✧</div>
-  <p class="subtitle">В эту волшебную ночь для тебя приготовлено кое-что особенное.</p>
-  <div class="forest" aria-label="Заснеженная новогодняя ёлка с золотыми огнями в зимнем лесу">
-    <div class="glow"></div>
-    <div class="tree"><img src="tree.png?v=4" alt="Высокая заснеженная ёлка, украшенная золотыми огнями, в ночном зимнем лесу"></div>
-  </div>
-  <button id="open">Открыть послание</button>
-  <p class="small" id="hint">Загадай желание — и нажми на кнопку</p>
-  <section class="panel" id="message" aria-live="polite">
-    <h2>Пусть сбудется самое важное</h2>
-    <p>Пусть новый год принесёт крепкое здоровье, душевное спокойствие, радостные встречи и побольше поводов улыбаться.</p>
-    <p>Пусть рядом будут надёжные люди, дома — тепло, в делах — удача, а впереди — только хорошие перемены.</p>
-    <p class="fortune" id="fortune"></p>
-    <div class="actions">
-      <button id="again" class="secondary">Ещё одно предсказание</button>
-      <button id="share">Поделиться</button>
-    </div>
-    <div class="signature">С теплом и наилучшими пожеланиями ❤️<br><strong style="display:inline-block;margin-top:9px;font-size:15px;letter-spacing:.14em">Климов Евгений</strong></div>
-  </section>
+<main class="stage" aria-label="Новогодняя открытка">
+<img class="card" src="card.png" alt="Новогодняя открытка с ёлкой и Евгением в синем сказочном костюме">
+<button class="hit" id="another" aria-label="Ещё одно предсказание" title="Ещё одно предсказание"></button>
+<button class="hit" id="share" aria-label="Поделиться открыткой" title="Поделиться"></button>
 </main>
+<canvas id="snow" aria-hidden="true"></canvas>
+<audio id="music" src="https://raw.githubusercontent.com/kvant2025/new-year-2027/main/music.mp3" autoplay loop preload="auto"></audio>
+<div id="status" role="status" aria-live="polite"></div>
 <script>
-const fortunes=[
-"В 2027 году тебя ждёт приятная неожиданность. Не пропусти её — она может прийти в самой обычной упаковке.",
-"Год обещает новые возможности, удачные решения и как минимум одну историю, которую будет приятно вспоминать.",
-"В новом году удача будет на твоей стороне. Но на всякий случай помогай ей своими смелыми решениями!",
-"Пусть в 2027-м поводов для радости будет больше, чем поводов смотреть на календарь с удивлением.",
-"Тебя ждёт год хороших встреч, добрых новостей и приятных сюрпризов. Один из них уже где-то в пути."
+const predictions=[
+'В 2027 году тебя ждёт приятная неожиданность. Не пропусти её — она может прийти в самой обычной упаковке.',
+'В новом году рядом окажутся люди, с которыми даже сложные задачи станут проще.',
+'Одна смелая идея в 2027 году может открыть дверь к большим переменам.',
+'Тебя ждёт хорошая новость именно тогда, когда ты меньше всего её ожидаешь.',
+'Пусть в новом году удача чаще встречает тебя на поворотах, а силы всегда находятся для важного.',
+'В 2027 году появится повод гордиться собой. Не забудь отметить этот момент!',
+'Новый год принесёт тёплые встречи, добрые вести и решение вопроса, который давно ждал своего часа.'
 ];
-function newFortune(){document.getElementById('fortune').textContent='✨ Предсказание: '+fortunes[Math.floor(Math.random()*fortunes.length)];}
-document.getElementById('open').addEventListener('click',()=>{document.getElementById('message').classList.add('show');document.getElementById('open').classList.add('hidden');document.getElementById('hint').classList.add('hidden');newFortune();launchFireworks();startMusic();});
-document.getElementById('again').addEventListener('click',newFortune);
-document.getElementById('share').addEventListener('click',async()=>{const data={title:'Новогоднее послание 2027',text:'Пусть и у тебя будет немного новогоднего волшебства!'};try{if(navigator.share)await navigator.share(data);else{await navigator.clipboard.writeText(location.href);alert('Ссылка скопирована');}}catch(e){}});
-// Большой многослойный фейерверк: ракеты, яркие вспышки, искры и несколько залпов.
-const fw=document.getElementById('fireworks'),fx=fw.getContext('2d');
-let particles=[],rockets=[],fwRunning=false,fwUntil=0,lastFw=0;
-const palettes=[[5,42,52],[0,12,42],[190,205,215],[275,305,320]];
-function fitFireworks(){const dpr=Math.min(devicePixelRatio||1,2);fw.width=Math.round(innerWidth*dpr);fw.height=Math.round(innerHeight*dpr);fw.style.width=innerWidth+'px';fw.style.height=innerHeight+'px';fx.setTransform(dpr,0,0,dpr,0,0);}
-function addBurst(x,y,power=1){
- const colors=palettes[Math.floor(Math.random()*palettes.length)];
- const count=Math.round(115*power);
- for(let i=0;i<count;i++){
-  const a=Math.PI*2*i/count+(Math.random()-.5)*.045;
-  const speed=(1.5+Math.random()*4.4)*power;
-  const color=colors[Math.floor(Math.random()*colors.length)];
-  particles.push({x,y,px:x,py:y,vx:Math.cos(a)*speed,vy:Math.sin(a)*speed,life:75+Math.random()*45,max:120,h:color, r:1+Math.random()*2.1,tw:Math.random()*Math.PI*2,drag:.985});
- }
- // Яркое центральное сияние и золотистые падающие искры.
- for(let i=0;i<32*power;i++){
-  const a=Math.random()*Math.PI*2,sp=1+Math.random()*3.2;
-  particles.push({x,y,px:x,py:y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,life:95+Math.random()*45,max:140,h:42,r:.8+Math.random()*1.5,tw:0,drag:.992});
- }
-}
-function launchRocket(x,targetY){rockets.push({x,y:innerHeight+8,tx:x,ty:targetY,vy:-8-Math.random()*2.5,trail:[]});}
-function launchFireworks(){
- fitFireworks();particles=[];rockets=[];fwUntil=performance.now()+7600;
- // Первый мощный залп и последовательность ракет по всей ширине экрана.
- addBurst(innerWidth*.5,innerHeight*.23,1.35);
- [[.22,.29],[.78,.27],[.36,.18],[.65,.17],[.5,.12],[.12,.34],[.88,.35]].forEach((v,i)=>setTimeout(()=>launchRocket(innerWidth*v[0],innerHeight*v[1]),350+i*430));
- if(!fwRunning){fwRunning=true;lastFw=0;requestAnimationFrame(animateFireworks);}
-}
-function animateFireworks(time){
- const dt=lastFw?Math.min((time-lastFw)/16.67,2):1;lastFw=time;
- fx.globalCompositeOperation='destination-out';fx.fillStyle='rgba(3,10,20,.19)';fx.fillRect(0,0,innerWidth,innerHeight);fx.globalCompositeOperation='lighter';
- for(let i=rockets.length-1;i>=0;i--){const r=rockets[i];r.trail.push({x:r.x,y:r.y});if(r.trail.length>9)r.trail.shift();r.y+=r.vy*dt;r.vy+=.035*dt;
-  fx.beginPath();r.trail.forEach((t,j)=>{if(j===0)fx.moveTo(t.x,t.y);else fx.lineTo(t.x,t.y)});fx.strokeStyle='rgba(255,218,145,.7)';fx.lineWidth=2;fx.stroke();
-  fx.beginPath();fx.arc(r.x,r.y,2.4,0,Math.PI*2);fx.fillStyle='#fff4c9';fx.fill();
-  if(r.y<=r.ty||r.vy>=-1){addBurst(r.x,r.y,.9+Math.random()*.55);rockets.splice(i,1);}
- }
- for(let i=particles.length-1;i>=0;i--){const p=particles[i];p.px=p.x;p.py=p.y;p.x+=p.vx*dt;p.y+=p.vy*dt;p.vx*=Math.pow(p.drag,dt);p.vy=p.vy*.987*dt/Math.max(dt,.01)+.045*dt;p.life-=dt;
-  const alpha=Math.max(0,Math.min(1,p.life/p.max));fx.globalAlpha=alpha;
-  fx.strokeStyle=`hsla(${p.h},100%,${p.h===42?72:68}%,${alpha})`;fx.lineWidth=p.r;fx.beginPath();fx.moveTo(p.px,p.py);fx.lineTo(p.x,p.y);fx.stroke();
-  if(p.life<24&&Math.random()>.7){fx.fillStyle='#fff2c4';fx.beginPath();fx.arc(p.x,p.y,p.r*.7,0,Math.PI*2);fx.fill();}
-  if(p.life<=0)particles.splice(i,1);
- }
- fx.globalAlpha=1;fx.globalCompositeOperation='source-over';
- if(time<fwUntil||particles.length||rockets.length){requestAnimationFrame(animateFireworks)}else{fwRunning=false;fx.clearRect(0,0,innerWidth,innerHeight)}
-}
-addEventListener('resize',fitFireworks);fitFireworks();
-
-// Музыкальное сопровождение: загруженная пользователем увертюра.
-const bgMusic=document.getElementById('bgMusic');
-bgMusic.volume=0.72;
-let musicStarted=false;
-async function startMusic(){
- if(musicStarted)return;
- try{await bgMusic.play();musicStarted=true;}catch(e){/* Браузер разрешит звук после действия пользователя. */}
-}
-// Пробуем автозапуск; при блокировке браузером запускаем на первом нажатии.
-startMusic();
-const unlockMusic=()=>startMusic();
-document.addEventListener('pointerdown',unlockMusic,{once:true});
-document.addEventListener('keydown',unlockMusic,{once:true});
-
-const c=document.getElementById('snow'),ctx=c.getContext('2d');let flakes=[],lastFrame=0;
-function resize(){c.width=innerWidth*devicePixelRatio;c.height=innerHeight*devicePixelRatio;ctx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0);flakes=Array.from({length:Math.min(105,Math.floor(innerWidth/10))},()=>({x:Math.random()*innerWidth,y:Math.random()*innerHeight,r:Math.random()*1.7+0.45,s:Math.random()*0.22+0.16,w:Math.random()*0.18-0.09,phase:Math.random()*Math.PI*2}));}
-function draw(time){const dt=lastFrame?Math.min((time-lastFrame)/16.67,2):1;lastFrame=time;ctx.clearRect(0,0,innerWidth,innerHeight);ctx.fillStyle='rgba(255,255,255,.72)';for(const f of flakes){ctx.beginPath();ctx.arc(f.x,f.y,f.r,0,Math.PI*2);ctx.fill();f.y+=f.s*dt;f.phase+=0.008*dt;f.x+=(f.w+Math.sin(f.phase)*0.12)*dt;if(f.y>innerHeight+5){f.y=-5;f.x=Math.random()*innerWidth;}if(f.x<0)f.x=innerWidth;if(f.x>innerWidth)f.x=0;}requestAnimationFrame(draw);}
-addEventListener('resize',resize);resize();requestAnimationFrame(draw);
+const status=document.getElementById('status');let statusTimer;
+function notify(msg){status.textContent=msg;status.classList.add('show');clearTimeout(statusTimer);statusTimer=setTimeout(()=>status.classList.remove('show'),2600)}
+// The text is part of the poster artwork. This button confirms interaction for now;
+// a future layered build can replace the printed prediction with live text.
+document.getElementById('another').addEventListener('click',()=>{
+ const p=predictions[Math.floor(Math.random()*predictions.length)];notify(p);
+});
+document.getElementById('share').addEventListener('click',async()=>{
+ const url='https://kvant2025.github.io/new-year-2027/';
+ try{if(navigator.share){await navigator.share({title:'С Новым 2027 годом!',text:'Моё новогоднее поздравление!',url});}
+ else if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(url);notify('Ссылка скопирована — отправь её в Telegram, WhatsApp или MAX.');}
+ else{window.prompt('Скопируй ссылку на открытку:',url);}}
+ catch(e){if(e.name!=='AbortError')notify('Не удалось открыть меню отправки. Попробуй скопировать ссылку вручную.');}
+});
+// Browsers and messenger webviews may block autoplay. Retry silently on first interaction.
+const music=document.getElementById('music');music.volume=.55;
+function startMusic(){music.play().catch(()=>{});}
+window.addEventListener('load',startMusic);['pointerdown','touchstart','keydown'].forEach(ev=>document.addEventListener(ev,startMusic,{once:true,passive:true}));
+// Independent falling snow overlay.
+const canvas=document.getElementById('snow'),ctx=canvas.getContext('2d');let flakes=[],w=0,h=0,dpr=1;
+function resize(){dpr=Math.min(devicePixelRatio||1,2);w=innerWidth;h=innerHeight;canvas.width=w*dpr;canvas.height=h*dpr;canvas.style.width=w+'px';canvas.style.height=h+'px';ctx.setTransform(dpr,0,0,dpr,0,0);flakes=Array.from({length:Math.max(45,Math.round(w/8))},()=>({x:Math.random()*w,y:Math.random()*h,r:Math.random()*1.8+.5,v:Math.random()*1.05+.45,dx:(Math.random()-.5)*.45,a:Math.random()*.55+.25}));}
+function frame(){ctx.clearRect(0,0,w,h);for(const f of flakes){ctx.beginPath();ctx.fillStyle=`rgba(235,245,255,${f.a})`;ctx.arc(f.x,f.y,f.r,0,Math.PI*2);ctx.fill();f.y+=f.v;f.x+=f.dx;if(f.y>h+5){f.y=-5;f.x=Math.random()*w;}if(f.x>w+5)f.x=-5;if(f.x< -5)f.x=w+5;}requestAnimationFrame(frame)}
+addEventListener('resize',resize);resize();frame();
 </script>
-</body>
-</html>
+</body></html>
