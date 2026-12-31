@@ -31,7 +31,7 @@ button:hover{transform:translateY(-2px);filter:brightness(1.08)}button:focus-vis
 .actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:18px}
 .actions button{font-size:11px;padding:12px 18px}
 .secondary{background:transparent;color:var(--gold);box-shadow:none}
-.signature{font:13px Arial,sans-serif;letter-spacing:.1em;color:#e8c879;margin-top:22px}.music-toggle{position:fixed;right:18px;top:18px;z-index:5;padding:11px 15px;font-size:10px;background:#10263acc;color:#f3d28a;border-color:#d6b66b88;box-shadow:none}.music-toggle[aria-pressed="true"]{background:#d2a84d;color:#15202b}
+.signature{font:13px Arial,sans-serif;letter-spacing:.1em;color:#e8c879;margin-top:22px}
 .hidden{display:none!important}
 @keyframes pulse{50%{transform:scale(1.12);opacity:.7}}
 @keyframes twinkle{to{opacity:.55;transform:scale(.8)}}
@@ -43,7 +43,6 @@ button:hover{transform:translateY(-2px);filter:brightness(1.08)}button:focus-vis
 <body>
 <canvas id="snow" aria-hidden="true"></canvas>
 <canvas id="fireworks" aria-hidden="true"></canvas>
-<button class="music-toggle" id="music" type="button" aria-pressed="false">♫ Включить музыку</button>
 <main class="scene">
   <p class="kicker">Особое послание • 31 декабря</p>
   <h1>С Новым<br>2027 годом!</h1>
@@ -92,9 +91,13 @@ const melody=[659.25,783.99,880,783.99,659.25,587.33,523.25,587.33,659.25,783.99
 function playNote(){if(!audioCtx||!musicOn)return;const now=audioCtx.currentTime;const freq=melody[noteIndex%melody.length];noteIndex++;const osc=audioCtx.createOscillator(),gain=audioCtx.createGain();osc.type='sine';osc.frequency.value=freq;gain.gain.setValueAtTime(.0001,now);gain.gain.exponentialRampToValueAtTime(.045,now+.08);gain.gain.exponentialRampToValueAtTime(.0001,now+.85);osc.connect(gain);gain.connect(audioCtx.destination);osc.start(now);osc.stop(now+.9);
 // Мягкая нижняя нота добавляет объём, не заглушая мелодию.
 if(noteIndex%3===1){const bass=audioCtx.createOscillator(),bg=audioCtx.createGain();bass.type='triangle';bass.frequency.value=freq/2;bg.gain.setValueAtTime(.0001,now);bg.gain.exponentialRampToValueAtTime(.012,now+.1);bg.gain.exponentialRampToValueAtTime(.0001,now+1.1);bass.connect(bg);bg.connect(audioCtx.destination);bass.start(now);bass.stop(now+1.15)}}
-async function startMusic(){if(musicOn)return;try{audioCtx=audioCtx||new (window.AudioContext||window.webkitAudioContext)();await audioCtx.resume();musicOn=true;document.getElementById('music').textContent='♫ Выключить музыку';document.getElementById('music').setAttribute('aria-pressed','true');playNote();musicTimer=setInterval(playNote,850)}catch(e){document.getElementById('music').textContent='Музыка недоступна'}}
-function stopMusic(){musicOn=false;clearInterval(musicTimer);document.getElementById('music').textContent='♫ Включить музыку';document.getElementById('music').setAttribute('aria-pressed','false')}
-document.getElementById('music').addEventListener('click',()=>{if(musicOn)stopMusic();else startMusic()});
+async function startMusic(){if(musicOn)return;try{audioCtx=audioCtx||new (window.AudioContext||window.webkitAudioContext)();await audioCtx.resume();musicOn=true;playNote();musicTimer=setInterval(playNote,850)}catch(e){/* Браузер может запретить автозапуск до первого действия пользователя. */}}
+// Пытаемся начать музыку сразу. Если браузер блокирует autoplay, она запустится
+// автоматически при первом касании/нажатии — отдельная кнопка не понадобится.
+startMusic();
+const unlockMusic=()=>{if(!musicOn)startMusic();};
+document.addEventListener('pointerdown',unlockMusic,{once:true});
+document.addEventListener('keydown',unlockMusic,{once:true});
 
 const c=document.getElementById('snow'),ctx=c.getContext('2d');let flakes=[],lastFrame=0;
 function resize(){c.width=innerWidth*devicePixelRatio;c.height=innerHeight*devicePixelRatio;ctx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0);flakes=Array.from({length:Math.min(105,Math.floor(innerWidth/10))},()=>({x:Math.random()*innerWidth,y:Math.random()*innerHeight,r:Math.random()*1.7+0.45,s:Math.random()*0.22+0.16,w:Math.random()*0.18-0.09,phase:Math.random()*Math.PI*2}));}
