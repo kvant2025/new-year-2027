@@ -10,7 +10,7 @@
 *{box-sizing:border-box}
 html,body{margin:0;min-height:100%;font-family:Georgia,"Times New Roman",serif;color:var(--cream)}
 body{min-height:100vh;overflow-x:hidden;background:radial-gradient(ellipse at 50% 42%,#183b50 0,#0b2033 42%,#050d19 100%);display:grid;place-items:center;padding:24px}
-#snow{position:fixed;inset:0;pointer-events:none;z-index:3}
+#snow,#fireworks{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}#snow{z-index:3}#fireworks{z-index:4}
 .scene{position:relative;width:min(100%,760px);min-height:min(850px,calc(100vh - 48px));display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:44px 24px 34px;isolation:isolate}
 .scene:before{content:"";position:absolute;inset:0;border:1px solid #d6b66b55;border-radius:26px;background:linear-gradient(180deg,#0b203b77,#06132188);box-shadow:0 25px 90px #0008,inset 0 0 70px #c79c3b0d;z-index:-1}
 .kicker{font:11px/1.5 Arial,sans-serif;letter-spacing:.32em;text-transform:uppercase;color:var(--gold);margin:0 0 16px}
@@ -31,7 +31,7 @@ button:hover{transform:translateY(-2px);filter:brightness(1.08)}button:focus-vis
 .actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:18px}
 .actions button{font-size:11px;padding:12px 18px}
 .secondary{background:transparent;color:var(--gold);box-shadow:none}
-.signature{font:12px Arial,sans-serif;letter-spacing:.12em;color:#9eafbf;margin-top:22px}
+.signature{font:13px Arial,sans-serif;letter-spacing:.1em;color:#e8c879;margin-top:22px}.music-toggle{position:fixed;right:18px;top:18px;z-index:5;padding:11px 15px;font-size:10px;background:#10263acc;color:#f3d28a;border-color:#d6b66b88;box-shadow:none}.music-toggle[aria-pressed="true"]{background:#d2a84d;color:#15202b}
 .hidden{display:none!important}
 @keyframes pulse{50%{transform:scale(1.12);opacity:.7}}
 @keyframes twinkle{to{opacity:.55;transform:scale(.8)}}
@@ -42,6 +42,8 @@ button:hover{transform:translateY(-2px);filter:brightness(1.08)}button:focus-vis
 </head>
 <body>
 <canvas id="snow" aria-hidden="true"></canvas>
+<canvas id="fireworks" aria-hidden="true"></canvas>
+<button class="music-toggle" id="music" type="button" aria-pressed="false">♫ Включить музыку</button>
 <main class="scene">
   <p class="kicker">Особое послание • 31 декабря</p>
   <h1>С Новым<br>2027 годом!</h1>
@@ -61,7 +63,7 @@ button:hover{transform:translateY(-2px);filter:brightness(1.08)}button:focus-vis
       <button id="again" class="secondary">Ещё одно предсказание</button>
       <button id="share">Поделиться</button>
     </div>
-    <div class="signature">С теплом и наилучшими пожеланиями ❤️</div>
+    <div class="signature">С теплом и наилучшими пожеланиями ❤️<br><strong style="display:inline-block;margin-top:9px;font-size:15px;letter-spacing:.14em">Климов Евгений</strong></div>
   </section>
 </main>
 <script>
@@ -73,9 +75,27 @@ const fortunes=[
 "Тебя ждёт год хороших встреч, добрых новостей и приятных сюрпризов. Один из них уже где-то в пути."
 ];
 function newFortune(){document.getElementById('fortune').textContent='✨ Предсказание: '+fortunes[Math.floor(Math.random()*fortunes.length)];}
-document.getElementById('open').addEventListener('click',()=>{document.getElementById('message').classList.add('show');document.getElementById('open').classList.add('hidden');document.getElementById('hint').classList.add('hidden');newFortune();});
+document.getElementById('open').addEventListener('click',()=>{document.getElementById('message').classList.add('show');document.getElementById('open').classList.add('hidden');document.getElementById('hint').classList.add('hidden');newFortune();launchFireworks();startMusic();});
 document.getElementById('again').addEventListener('click',newFortune);
 document.getElementById('share').addEventListener('click',async()=>{const data={title:'Новогоднее послание 2027',text:'Пусть и у тебя будет немного новогоднего волшебства!'};try{if(navigator.share)await navigator.share(data);else{await navigator.clipboard.writeText(location.href);alert('Ссылка скопирована');}}catch(e){}});
+// Праздничный фейерверк при открытии послания
+const fw=document.getElementById('fireworks'),fx=fw.getContext('2d');let sparks=[],fwRunning=false;
+function fitFireworks(){fw.width=innerWidth*devicePixelRatio;fw.height=innerHeight*devicePixelRatio;fx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0);}
+function burst(x,y){const hue=[4,38,48,195][Math.floor(Math.random()*4)];for(let i=0;i<62;i++){const a=Math.PI*2*i/62+Math.random()*.08,sp=1.1+Math.random()*3.1;sparks.push({x,y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,life:55+Math.random()*25,max:80,hue,size:1+Math.random()*2});}}
+function launchFireworks(){fitFireworks();burst(innerWidth*.5,innerHeight*.28);setTimeout(()=>burst(innerWidth*.27,innerHeight*.38),450);setTimeout(()=>burst(innerWidth*.73,innerHeight*.32),900);if(!fwRunning){fwRunning=true;animateFireworks();}}
+function animateFireworks(){fx.clearRect(0,0,innerWidth,innerHeight);sparks=sparks.filter(p=>p.life>0);for(const p of sparks){p.x+=p.vx;p.y+=p.vy;p.vy+=.025;p.vx*=.99;p.life--;fx.globalAlpha=Math.max(0,p.life/p.max);fx.fillStyle=`hsl(${p.hue} 95% 67%)`;fx.beginPath();fx.arc(p.x,p.y,p.size,0,Math.PI*2);fx.fill();}fx.globalAlpha=1;if(sparks.length){requestAnimationFrame(animateFireworks)}else{fwRunning=false;fx.clearRect(0,0,innerWidth,innerHeight)}}
+addEventListener('resize',fitFireworks);fitFireworks();
+
+// Небольшая оригинальная праздничная мелодия создаётся прямо в браузере.
+let audioCtx=null,musicTimer=null,musicOn=false,noteIndex=0;
+const melody=[659.25,783.99,880,783.99,659.25,587.33,523.25,587.33,659.25,783.99,659.25,587.33];
+function playNote(){if(!audioCtx||!musicOn)return;const now=audioCtx.currentTime;const freq=melody[noteIndex%melody.length];noteIndex++;const osc=audioCtx.createOscillator(),gain=audioCtx.createGain();osc.type='sine';osc.frequency.value=freq;gain.gain.setValueAtTime(.0001,now);gain.gain.exponentialRampToValueAtTime(.045,now+.08);gain.gain.exponentialRampToValueAtTime(.0001,now+.85);osc.connect(gain);gain.connect(audioCtx.destination);osc.start(now);osc.stop(now+.9);
+// Мягкая нижняя нота добавляет объём, не заглушая мелодию.
+if(noteIndex%3===1){const bass=audioCtx.createOscillator(),bg=audioCtx.createGain();bass.type='triangle';bass.frequency.value=freq/2;bg.gain.setValueAtTime(.0001,now);bg.gain.exponentialRampToValueAtTime(.012,now+.1);bg.gain.exponentialRampToValueAtTime(.0001,now+1.1);bass.connect(bg);bg.connect(audioCtx.destination);bass.start(now);bass.stop(now+1.15)}}
+async function startMusic(){if(musicOn)return;try{audioCtx=audioCtx||new (window.AudioContext||window.webkitAudioContext)();await audioCtx.resume();musicOn=true;document.getElementById('music').textContent='♫ Выключить музыку';document.getElementById('music').setAttribute('aria-pressed','true');playNote();musicTimer=setInterval(playNote,850)}catch(e){document.getElementById('music').textContent='Музыка недоступна'}}
+function stopMusic(){musicOn=false;clearInterval(musicTimer);document.getElementById('music').textContent='♫ Включить музыку';document.getElementById('music').setAttribute('aria-pressed','false')}
+document.getElementById('music').addEventListener('click',()=>{if(musicOn)stopMusic();else startMusic()});
+
 const c=document.getElementById('snow'),ctx=c.getContext('2d');let flakes=[],lastFrame=0;
 function resize(){c.width=innerWidth*devicePixelRatio;c.height=innerHeight*devicePixelRatio;ctx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0);flakes=Array.from({length:Math.min(105,Math.floor(innerWidth/10))},()=>({x:Math.random()*innerWidth,y:Math.random()*innerHeight,r:Math.random()*1.7+0.45,s:Math.random()*0.22+0.16,w:Math.random()*0.18-0.09,phase:Math.random()*Math.PI*2}));}
 function draw(time){const dt=lastFrame?Math.min((time-lastFrame)/16.67,2):1;lastFrame=time;ctx.clearRect(0,0,innerWidth,innerHeight);ctx.fillStyle='rgba(255,255,255,.72)';for(const f of flakes){ctx.beginPath();ctx.arc(f.x,f.y,f.r,0,Math.PI*2);ctx.fill();f.y+=f.s*dt;f.phase+=0.008*dt;f.x+=(f.w+Math.sin(f.phase)*0.12)*dt;if(f.y>innerHeight+5){f.y=-5;f.x=Math.random()*innerWidth;}if(f.x<0)f.x=innerWidth;if(f.x>innerWidth)f.x=0;}requestAnimationFrame(draw);}
